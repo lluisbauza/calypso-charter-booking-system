@@ -20,6 +20,7 @@
         <button type="submit">
           <span th:text="${s.departureTime}"></span>
           <span th:text="${s.date}"></span>
+          <span th:text="${s.trip.price} + '€'"></span>
         </button>
 
       </form>
@@ -46,7 +47,7 @@
 
         <span th:text="${s.departureTime}"></span>
         <span th:text="${s.date}"></span>
-
+        <span th:text="${s.trip.price} + '€'"></span>
       </button>
 
     </div>

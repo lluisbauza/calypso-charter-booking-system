@@ -30,6 +30,11 @@
             <td th:text="${oldPax}"></td>
             <td th:text="${newPax}"></td>
         </tr>
+
+        <tr>
+            <td th:text="${oldReservation.price()} + '€'"></td>
+            <td th:text="${newReservation.price()} + '€'"></td>
+        </tr>
         </tbody>
     </table>
 

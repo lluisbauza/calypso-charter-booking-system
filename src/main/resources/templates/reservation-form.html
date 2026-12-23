@@ -38,6 +38,7 @@
         <input type="hidden" th:field="*{slotId}">
         <input type="hidden" th:field="*{pax}">
 
+        <p>Trip price: <span th:text="${slot.trip.price} + '€'"></span></p>
         <button type="submit">Book trip</button>
     </form>
 </main>

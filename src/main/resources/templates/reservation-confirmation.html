@@ -8,7 +8,27 @@
 
 <main>
     <h1>Trip confirmed</h1>
-    <p th:text="${reservation.reservationCode}"></p>
+    <p>
+        <strong>Boat:</strong>
+        <span th:text="${reservation.slot.trip.boat.boatName}"></span>
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        <span th:text="${reservation.slot.date}"></span>
+    </p>
+    <p>
+        <strong>Departure Time:</strong>
+        <span th:text="${reservation.slot.departureTime}"></span>
+    </p>
+    <p>
+        <strong>Total price:</strong>
+        <span th:text="${reservation.slot.trip.price} + '€'"></span>
+    </p>
+    <p>
+        <strong>Reservation Code:</strong>
+        <span th:text="${reservation.reservationCode}"></span>
+    </p>
 </main>
 
 <footer th:replace="~{fragments/footer :: footer}"></footer>

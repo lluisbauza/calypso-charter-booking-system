@@ -25,22 +25,26 @@
 
   <p>
     <strong>Reservation code:</strong>
-    <span th:text="${reservation.reservationCode}">ABC123</span>
+    <span th:text="${reservation.reservationCode}"></span>
   </p>
 
   <p>
     <strong>Date:</strong>
-    <span th:text="${reservation.date}">06/09/2026</span>
+    <span th:text="${reservation.date}"></span>
   </p>
 
   <p>
     <strong>Departure time:</strong>
-    <span th:text="${reservation.departureTime}">10:00</span>
+    <span th:text="${reservation.departureTime}"></span>
   </p>
 
   <p>
     <strong>Passengers:</strong>
-    <span th:text="${reservation.pax}">4</span>
+    <span th:text="${reservation.pax}"></span>
+  </p>
+  <p>
+    <strong>Total price (private trip):</strong>
+    <span th:text="${reservation.price} + '€'"></span>
   </p>
 
   <hr>

@@ -195,6 +195,13 @@ public class ReservationWebController {
 
         reservationRequest.setPax(pax);
 
+        var slot = slotService.findById(slotId);
+
+        if (slot == null) {
+            throw new IllegalArgumentException("Slot not found");
+        }
+
+        model.addAttribute("slot", slot);
         model.addAttribute("reservationRequest", reservationRequest);
 
         return "reservation-form";
@@ -208,10 +215,20 @@ public class ReservationWebController {
     ) {
 
         if (bindingResult.hasErrors()) {
+
+            var slot = slotService.findById(reservationRequest.getSlotId());
+
+            if (slot == null) {
+                throw new IllegalArgumentException("Slot not found");
+            }
+
+            model.addAttribute("slot", slot);
+
             return "reservation-form";
         }
 
         Reservation reservation = reservationService.createReservation(reservationRequest);
+
         model.addAttribute("reservation", reservation);
 
         return "reservation-confirmation";

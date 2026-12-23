@@ -100,7 +100,8 @@ public class ReservationService {
                 reservation.getSlot().getDate(),
                 reservation.getSlot().getDepartureTime(),
                 reservation.getPax(),
-                reservation.getStatus()
+                reservation.getStatus(),
+                reservation.getSlot().getTrip().getPrice()
         );
 
         emailHtmlService.sendEmailWithHtml(reservation.getClient().getEmail(), subject, data);
@@ -198,7 +199,8 @@ public class ReservationService {
                 reservation.getReservationCode(),
                 reservation.getSlot().getDate(),
                 reservation.getSlot().getDepartureTime(),
-                reservation.getSlot().getTrip().getBoat().getBoatName()
+                reservation.getSlot().getTrip().getBoat().getBoatName(),
+                reservation.getSlot().getTrip().getPrice()
         );
     }
 
@@ -216,7 +218,8 @@ public class ReservationService {
                 reservation.getReservationCode(),
                 slot.getDate(),
                 slot.getDepartureTime(),
-                slot.getTrip().getBoat().getBoatName()
+                slot.getTrip().getBoat().getBoatName(),
+                slot.getTrip().getPrice()
         );
     }
 
