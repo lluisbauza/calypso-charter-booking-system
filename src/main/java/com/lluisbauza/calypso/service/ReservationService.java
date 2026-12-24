@@ -48,6 +48,12 @@ public class ReservationService {
         }
     }
 
+    private void checkDate(Slot slot) {
+        if (!slot.getDate().isAfter(LocalDate.now())) {
+            throw new SlotNotAvailableException("This date is no longer available");
+        }
+    }
+
     @Transactional
     public Reservation createReservation(ReservationRequest reservationRequest) {
 
@@ -60,6 +66,8 @@ public class ReservationService {
         if (slotRequested.getAvailability() != SlotAvailability.AVAILABLE) {
             throw new SlotNotAvailableException("Slot is not available");
         }
+
+        checkDate(slotRequested);
 
         checkCapacity(slotRequested, reservationRequest.getPax());
 
@@ -245,6 +253,8 @@ public class ReservationService {
             if (newSlot.getAvailability() != SlotAvailability.AVAILABLE) {
                 throw new SlotNotAvailableException("Slot not available");
             }
+
+            checkDate(newSlot);
 
             oldSlot.setAvailability(SlotAvailability.AVAILABLE);
             newSlot.setAvailability(SlotAvailability.BOOKED);
