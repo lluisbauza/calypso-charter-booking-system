@@ -24,20 +24,8 @@ public class ClientService {
 
         String email = normalizeEmail(receivedEmail);
 
-        Optional<Client> client = clientRepository.findClientByEmail(email);
-
         var reservationRequest = new ReservationRequest();
-
-        if (client.isPresent()) {
-            reservationRequest.setSlotId(slotId);
-            reservationRequest.setEmail(email);
-            reservationRequest.setFirstName(client.get().getFirstName());
-            reservationRequest.setLastName(client.get().getLastName());
-            reservationRequest.setPhoneNumber(client.get().getPhoneNumber());
-
-            return reservationRequest;
-        }
-
+        
         reservationRequest.setSlotId(slotId);
         reservationRequest.setEmail(email);
 
