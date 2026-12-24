@@ -6,7 +6,6 @@ import com.lluisbauza.calypso.dto.ReservationRequest;
 import com.lluisbauza.calypso.enums.SlotAvailability;
 import com.lluisbauza.calypso.model.Boat;
 import com.lluisbauza.calypso.model.Reservation;
-import com.lluisbauza.calypso.model.Slot;
 import com.lluisbauza.calypso.service.*;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -14,7 +13,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.*;
 
@@ -236,16 +234,6 @@ public class ReservationWebController {
 
         return "fragments/edit-options";
 
-    }
-
-    @GetMapping("/edit/options/date")
-    public String getModifyOptions(
-            @RequestParam Long reservationId,
-            Model model, RedirectAttributes redirectAttributes) {
-
-        redirectAttributes.addAttribute("reservationId", reservationId);
-
-        return "redirect:/dates";
     }
 
     @GetMapping("/edit/date/confirm")

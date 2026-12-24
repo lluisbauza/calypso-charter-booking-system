@@ -13,7 +13,7 @@
         Edit contact information
       </button>
     </form>
-    <form th:action="@{/edit/options/date}" method="get">
+    <form th:action="@{/dates}" method="get">
       <input type="hidden" name="reservationId" th:value="${reservationId}">
       <button type="submit">
         Edit date or departure time
