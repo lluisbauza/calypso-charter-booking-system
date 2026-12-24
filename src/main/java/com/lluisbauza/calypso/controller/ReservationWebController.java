@@ -113,7 +113,7 @@ public class ReservationWebController {
             Boat reservedBoat = reservationService.getBoatByReservationId(reservationId);
             model.addAttribute("reservedBoat", reservedBoat);
 
-            if (date.equals(reservationService.getReservationDate(reservationId))) {
+            if (date.equals(reservationService.getReservationDate(reservationId)) && !boats.contains(reservedBoat)) {
                 boats.add(reservedBoat);
             }
         }
