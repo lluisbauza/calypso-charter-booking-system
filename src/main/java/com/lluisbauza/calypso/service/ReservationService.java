@@ -275,6 +275,7 @@ public class ReservationService {
         );
     }
 
+    @Transactional
     public Reservation updateReservationInformation(Long reservationId, ReservationEditRequest reservationEditRequest) {
 
         Reservation reservation = getReservationByIdIfConfirmed(reservationId);

@@ -19,7 +19,8 @@
       <input type="email"
              id="email"
              th:field="*{email}"
-             disabled>
+             readonly>
+      <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
     </div>
 
     <div>
@@ -28,6 +29,7 @@
              id="firstName"
              th:field="*{firstName}"
              required>
+      <span class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
     </div>
 
     <div>
@@ -36,6 +38,7 @@
              id="lastName"
              th:field="*{lastName}"
              required>
+      <span class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
     </div>
 
     <div>
@@ -44,6 +47,7 @@
              id="phoneNumber"
              th:field="*{phoneNumber}"
              required>
+      <span class="field-error" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></span>
     </div>
 
     <button type="submit">Edit information</button>

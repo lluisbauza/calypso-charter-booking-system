@@ -334,6 +334,7 @@ public class ReservationWebController {
     ) {
 
         if (bindingResult.hasErrors()) {
+            model.addAttribute("reservationId", reservationId);
             return "edit-contact";
         }
 
