@@ -23,17 +23,14 @@ public class ReservationWebController {
 
     private final SlotService slotService;
     private final BoatService boatService;
-    private final ClientService clientService;
     private final ReservationService reservationService;
     private final CalendarService calendarService;
     public ReservationWebController(
             SlotService slotService,
             BoatService boatService,
-            ClientService clientService,
             ReservationService reservationService, CalendarService calendarService) {
         this.slotService = slotService;
         this.boatService = boatService;
-        this.clientService = clientService;
         this.reservationService = reservationService;
         this.calendarService = calendarService;
     }
@@ -174,32 +171,9 @@ public class ReservationWebController {
             throw new IllegalArgumentException("Slot not found");
         }
 
-        model.addAttribute("slot", slot);
-        model.addAttribute("pax", pax);
-
-        return "fragments/email-form";
-    }
-
-    @GetMapping("/reservation/email")
-    public String checkEmail(
-            @RequestParam Long slotId,
-            @RequestParam Integer pax,
-            @RequestParam String email,
-            Model model
-    ) {
-        ReservationRequest reservationRequest =
-                clientService.getReservationRequestBySlotIdAndClientEmail(
-                        slotId,
-                        email
-                );
-
+        var reservationRequest = new ReservationRequest();
+        reservationRequest.setSlotId(slotId);
         reservationRequest.setPax(pax);
-
-        var slot = slotService.findById(slotId);
-
-        if (slot == null) {
-            throw new IllegalArgumentException("Slot not found");
-        }
 
         model.addAttribute("slot", slot);
         model.addAttribute("reservationRequest", reservationRequest);
@@ -207,7 +181,7 @@ public class ReservationWebController {
         return "reservation-form";
     }
 
-    @PostMapping("/reservation/email")
+    @PostMapping("/reservation")
     public String createReservation(
             @Valid @ModelAttribute ReservationRequest reservationRequest,
             BindingResult bindingResult,

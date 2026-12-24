@@ -20,19 +20,6 @@ public class ClientService {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
-    public ReservationRequest getReservationRequestBySlotIdAndClientEmail(Long slotId, String receivedEmail) {
-
-        String email = normalizeEmail(receivedEmail);
-
-        var reservationRequest = new ReservationRequest();
-        
-        reservationRequest.setSlotId(slotId);
-        reservationRequest.setEmail(email);
-
-        return reservationRequest;
-
-    }
-
     public Client updateClient(ReservationRequest reservationRequest) {
 
         String email = normalizeEmail(reservationRequest.getEmail());
