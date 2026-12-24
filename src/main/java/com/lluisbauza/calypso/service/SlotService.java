@@ -14,7 +14,7 @@ public class SlotService {
 
     private final SlotRepository slotRepository;
 
-    public SlotService(SlotRepository slotRepository, TripService tripService) {
+    public SlotService(SlotRepository slotRepository) {
         this.slotRepository = slotRepository;
     }
 
@@ -36,5 +36,5 @@ public class SlotService {
         return slotRepository.save(slot);
 
     }
-    
+
 }
