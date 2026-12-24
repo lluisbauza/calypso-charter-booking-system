@@ -1,6 +1,7 @@
 package com.lluisbauza.calypso.service;
 
 import com.lluisbauza.calypso.enums.SlotAvailability;
+import com.lluisbauza.calypso.exception.SlotNotFoundException;
 import com.lluisbauza.calypso.model.Reservation;
 import com.lluisbauza.calypso.model.Slot;
 import com.lluisbauza.calypso.repository.SlotRepository;
@@ -19,7 +20,8 @@ public class SlotService {
     }
 
     public Slot findById(Long id) {
-        return slotRepository.findById(id).orElse(null);
+        return slotRepository.findById(id)
+                .orElseThrow(() -> new SlotNotFoundException("Slot not found"));
     }
     public List<Slot> findAvailableSlotsByBoatIdAndDate(Long boatId, LocalDate date) {
         return slotRepository.findAvailableSlotsByBoatIdAndDate(boatId, date);
@@ -31,7 +33,7 @@ public class SlotService {
 
     public Slot updateSlotBookedById(Long slotId) {
 
-        var slot = slotRepository.findById(slotId).orElse(null);
+        var slot = findById(slotId);
         slot.setAvailability(SlotAvailability.BOOKED);
         return slotRepository.save(slot);
 

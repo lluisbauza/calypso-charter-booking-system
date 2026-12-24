@@ -63,10 +63,11 @@ public class ReservationWebController {
         if (reservationId != null) {
             model.addAttribute("reservationId", reservationId);
 
-            String reservationCode = reservationService.getReservationCode(reservationId);
+            var reservation = reservationService.getReservationById(reservationId);
+            String reservationCode = reservation.getReservationCode();
             model.addAttribute("reservationCode", reservationCode);
 
-            LocalDate reservedDate = reservationService.getReservationDate(reservationId);
+            LocalDate reservedDate = reservation.getSlot().getDate();
             model.addAttribute("reservedDate", reservedDate);
             dates.add(reservedDate);
         }
@@ -102,13 +103,15 @@ public class ReservationWebController {
 
         if (reservationId != null) {
             model.addAttribute("reservationId", reservationId);
-            String reservationCode = reservationService.getReservationCode(reservationId);
+            var reservation = reservationService.getReservationById(reservationId);
+
+            String reservationCode = reservation.getReservationCode();
             model.addAttribute("reservationCode", reservationCode);
 
-            Boat reservedBoat = reservationService.getBoatByReservationId(reservationId);
+            Boat reservedBoat = reservation.getSlot().getTrip().getBoat();
             model.addAttribute("reservedBoat", reservedBoat);
 
-            if (date.equals(reservationService.getReservationDate(reservationId)) && !boats.contains(reservedBoat)) {
+            if (date.equals(reservation.getSlot().getDate()) && !boats.contains(reservedBoat)) {
                 boats.add(reservedBoat);
             }
         }
@@ -133,19 +136,20 @@ public class ReservationWebController {
         var slots = slotService.findAvailableSlotsByBoatIdAndDate(boatId, date);
 
         if (reservationId != null) {
+
             model.addAttribute("reservationId", reservationId);
 
-            String reservationCode =
-                    reservationService.getReservationCode(reservationId);
+            var reservation = reservationService.getReservationById(reservationId);
+
+            String reservationCode = reservation.getReservationCode();
 
             model.addAttribute("reservationCode", reservationCode);
 
-            var reservedSlot =
-                    reservationService.getSlotByReservationId(reservationId);
+            var reservedSlot = reservation.getSlot();
 
             model.addAttribute("reservedSlot", reservedSlot);
 
-            if (date.equals(reservationService.getReservationDate(reservationId))
+            if (date.equals(reservation.getSlot().getDate())
                     && boatId.equals(reservedSlot.getTrip().getBoat().getId())) {
                 slots.add(reservedSlot);
             }
@@ -164,10 +168,6 @@ public class ReservationWebController {
             Model model
     ) {
         var slot = slotService.findById(slotId);
-
-        if (slot == null) {
-            throw new IllegalArgumentException("Slot not found");
-        }
 
         var reservationRequest = new ReservationRequest();
         reservationRequest.setSlotId(slotId);
@@ -189,10 +189,6 @@ public class ReservationWebController {
         if (bindingResult.hasErrors()) {
 
             var slot = slotService.findById(reservationRequest.getSlotId());
-
-            if (slot == null) {
-                throw new IllegalArgumentException("Slot not found");
-            }
 
             model.addAttribute("slot", slot);
 

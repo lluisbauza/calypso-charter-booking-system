@@ -14,4 +14,6 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     @Query("SELECT r FROM Reservation r JOIN r.client c WHERE c.email = :email AND r.reservationCode = :reservationCode AND r.status = CONFIRMED")
     Reservation findByCodeAndEmailIfConfirmed(String reservationCode, String email);
 
+    boolean existsByReservationCode(String reservationCode);
+
 }

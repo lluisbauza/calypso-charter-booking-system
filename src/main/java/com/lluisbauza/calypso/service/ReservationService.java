@@ -7,7 +7,6 @@ import com.lluisbauza.calypso.dto.ReservationRequest;
 import com.lluisbauza.calypso.enums.ReservationStatus;
 import com.lluisbauza.calypso.enums.SlotAvailability;
 import com.lluisbauza.calypso.exception.*;
-import com.lluisbauza.calypso.model.Boat;
 import com.lluisbauza.calypso.model.Client;
 import com.lluisbauza.calypso.model.Reservation;
 import com.lluisbauza.calypso.model.Slot;
@@ -17,7 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.format.TextStyle;
-import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -58,10 +56,6 @@ public class ReservationService {
     public Reservation createReservation(ReservationRequest reservationRequest) {
 
         Slot slotRequested = slotService.findById(reservationRequest.getSlotId());
-
-        if (slotRequested == null) {
-            throw new SlotNotFoundException("Slot not found");
-        }
 
         if (slotRequested.getAvailability() != SlotAvailability.AVAILABLE) {
             throw new SlotNotAvailableException("Slot is not available");
@@ -127,25 +121,11 @@ public class ReservationService {
 
         String currentReservationCode = reservationCode;
 
-        while(reservationCodeExists(currentReservationCode)) {
+        while(reservationRepository.existsByReservationCode(currentReservationCode)) {
             currentReservationCode = reservationCode + counter;
             counter++;
         }
         return currentReservationCode;
-
-    }
-
-    private boolean reservationCodeExists(String reservationCode) {
-
-        List<Reservation> reservations = reservationRepository.findAll();
-
-        for (Reservation reservation : reservations) {
-            if (reservation.getReservationCode().equals(reservationCode)) {
-                return true;
-            }
-        }
-
-        return false;
 
     }
 
@@ -163,7 +143,7 @@ public class ReservationService {
         return reservationRepository.findByCodeAndEmailIfConfirmed(reservationCode, email);
     }
 
-    private Reservation getReservationById(Long reservationId) {
+    public Reservation getReservationById(Long reservationId) {
         Reservation reservation = reservationRepository.findById(reservationId).orElse(null);
 
         if (reservation == null) {
@@ -181,22 +161,6 @@ public class ReservationService {
         }
 
         return reservation;
-    }
-
-    public LocalDate getReservationDate(Long reservationId) {
-        return getReservationById(reservationId).getSlot().getDate();
-    }
-
-    public String getReservationCode(Long reservationId) {
-        return getReservationById(reservationId).getReservationCode();
-    }
-
-    public Boat getBoatByReservationId(Long reservationId) {
-        return getReservationById(reservationId).getSlot().getTrip().getBoat();
-    }
-
-    public Slot getSlotByReservationId(Long reservationId) {
-        return getReservationById(reservationId).getSlot();
     }
 
     public ReservationBasicInfo getReservationBasicInfo(Long reservationId) {
@@ -218,10 +182,6 @@ public class ReservationService {
 
         Slot slot = slotService.findById(newSlotId);
 
-        if(slot == null) {
-            throw new SlotNotFoundException("Slot not found");
-        }
-
         return new ReservationBasicInfo(
                 reservation.getReservationCode(),
                 slot.getDate(),
@@ -241,10 +201,6 @@ public class ReservationService {
 
         Slot oldSlot = reservation.getSlot();
         Slot newSlot = slotService.findById(slotId);
-
-        if (newSlot == null) {
-            throw new SlotNotFoundException("Slot not found");
-        }
 
         checkCapacity(newSlot, pax);
 
