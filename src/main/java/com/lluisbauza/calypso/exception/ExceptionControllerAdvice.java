@@ -48,6 +48,7 @@ public class ExceptionControllerAdvice {
     public ModelAndView handleException(
             Exception e)
     {
+        log.error("Unexpected error", e);
         ModelAndView modelAndView = new ModelAndView("error-page");
         modelAndView.addObject("errorDetails", new ErrorDetails("Please try again later"));
 
