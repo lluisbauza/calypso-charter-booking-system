@@ -26,7 +26,7 @@ public class SlotService {
     }
 
     public List<LocalDate> findAllAvailableDates() {
-        return slotRepository.findAllAvailableDates();
+        return slotRepository.findAllAvailableDates(LocalDate.now());
     }
 
     public Slot updateSlotBookedById(Long slotId) {
@@ -36,9 +36,5 @@ public class SlotService {
         return slotRepository.save(slot);
 
     }
-
-    public void addReservationSlot(Reservation reservation) {
-        reservation.getSlot();
-    }
-
+    
 }
