@@ -15,11 +15,8 @@
     <button type="submit">Confirm cancellation</button>
   </form>
 
-  <button type="button"
-          onclick="document.getElementById('confirmation-container').innerHTML = ''">
-    Return
-  </button>
-
+  <a th:href="@{/}">Keep my reservation</a>
+  
 </main>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>

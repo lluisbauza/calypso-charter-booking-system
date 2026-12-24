@@ -21,7 +21,7 @@ public class ExceptionControllerAdvice {
         return modelAndView;
     }
 
-    @ExceptionHandler({ReservationAlreadyCancelledException.class, SlotNotAvailableException.class})
+    @ExceptionHandler({SlotNotAvailableException.class})
     @ResponseStatus(HttpStatus.CONFLICT)
     public ModelAndView handleConflictExceptions(
             RuntimeException e)
